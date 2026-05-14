@@ -41,8 +41,8 @@ module PeremogaBackend
     config.active_record.primary_key = :uuid
 
     # Ensure generated models/migrations use UUID primary keys.
-    config.generators do |generators|
-      generators.orm :active_record, primary_key_type: :uuid
+    config.generators do |generator|
+      generator.orm :active_record, primary_key_type: :uuid
     end
 
     # Only loads a smaller set of middleware suitable for API only apps.
