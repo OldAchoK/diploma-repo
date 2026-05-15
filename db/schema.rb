@@ -10,9 +10,32 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_14_214659) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_15_103754) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
 
+  # Custom types defined in this database.
+  # Note that some types may not work with other database engines. Be careful if changing database.
+  create_enum "user_role", ["individual", "organization"]
+
+  create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.text "biography"
+    t.datetime "created_at", null: false
+    t.datetime "discarded_at", precision: nil
+    t.string "email", null: false
+    t.string "first_name"
+    t.string "last_name"
+    t.string "location"
+    t.string "organization_name"
+    t.enum "role", default: "individual", null: false, enum_type: "user_role"
+    t.datetime "updated_at", null: false
+    t.index ["discarded_at"], name: "index_users_on_discarded_at"
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["last_name", "first_name"], name: "index_users_on_last_name_and_first_name"
+    t.index ["organization_name"], name: "index_users_on_organization_name", unique: true
+    t.index ["role"], name: "index_users_on_role"
+    t.check_constraint "char_length(biography) <= 500", name: "biography_length_check"
+    t.check_constraint "role = 'individual'::user_role AND first_name IS NOT NULL AND last_name IS NOT NULL OR role = 'organization'::user_role AND organization_name IS NOT NULL", name: "user_name_presence_by_role"
+  end
 end

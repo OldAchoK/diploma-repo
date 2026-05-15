@@ -32,11 +32,17 @@ detectors:
   TooManyStatements:
     enabled: false
 
+  TooManyConstants:
+    max_constants: 10
+
   UncommunicativeModuleName:
     reject:
       - "^.$"
 
   UncommunicativeVariableName:
+    accept:
+      - t
+      - f
     exclude:
       - "dummy_items_migration"
 
