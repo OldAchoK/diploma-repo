@@ -22,7 +22,13 @@ class NewsItem < ApplicationRecord
     },
     presence: true
 
+  validates :image,
+    length: {
+      maximum: NewsItemsConstants::MAX_IMAGE_LENGTH
+    },
+    allow_blank: true
+
    validates :description,
     length: { maximum: NewsItemsConstants::MAX_DESCRIPTION_LENGTH },
-    allow_blank: true
+    presence: true
 end

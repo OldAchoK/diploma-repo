@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_15_214939) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_15_220700) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -18,6 +18,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_15_214939) do
   # Custom types defined in this database.
   # Note that some types may not work with other database engines. Be careful if changing database.
   create_enum "news_type", ["news", "event"]
+  create_enum "ticket_type", ["offer", "request"]
   create_enum "user_role", ["individual", "organization"]
 
   create_table "categories", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -35,6 +36,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_15_214939) do
     t.datetime "updated_at", null: false
     t.index ["author_id"], name: "index_news_items_on_author_id"
     t.index ["title"], name: "index_news_items_on_title", unique: true
+    t.check_constraint "char_length(description) <= 500", name: "description_length_check"
+  end
+
+  create_table "tickets", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "category_id", null: false
+    t.datetime "created_at", null: false
+    t.text "description"
+    t.string "image"
+    t.string "location"
+    t.string "title"
+    t.enum "type", null: false, enum_type: "ticket_type"
+    t.datetime "updated_at", null: false
+    t.index ["category_id", "type"], name: "index_tickets_on_category_id_and_type"
+    t.index ["category_id"], name: "index_tickets_on_category_id"
+    t.index ["location"], name: "index_tickets_on_location"
+    t.index ["title"], name: "index_tickets_on_title"
+    t.index ["type"], name: "index_tickets_on_type"
     t.check_constraint "char_length(description) <= 500", name: "description_length_check"
   end
 
@@ -59,4 +77,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_15_214939) do
   end
 
   add_foreign_key "news_items", "users", column: "author_id", on_delete: :cascade
+  add_foreign_key "tickets", "categories", on_delete: :cascade
 end
