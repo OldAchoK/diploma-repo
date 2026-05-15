@@ -4,10 +4,11 @@ class User < ApplicationRecord
   include Discard::Model
   include UserConstants
 
+  has_many :news_items
 
   enum :role, {
     individual: 'individual',
-    organization: "organization"
+    organization: 'organization'
   }, prefix: true
 
   # Validations
