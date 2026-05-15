@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
 class NewsItem < ApplicationRecord
+  include Discard::Model
+  include NewsItemsConstants
+
   belongs_to :user
 
   enum :role, {

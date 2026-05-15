@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module UserConstants
+module NewsItemsConstants
   extend ActiveSupport::Concern
 
   MAX_TITLE_LENGTH = 256

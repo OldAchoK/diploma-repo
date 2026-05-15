@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_15_185435) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_15_214939) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -19,6 +19,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_15_185435) do
   # Note that some types may not work with other database engines. Be careful if changing database.
   create_enum "news_type", ["news", "event"]
   create_enum "user_role", ["individual", "organization"]
+
+  create_table "categories", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "title"
+    t.index ["title"], name: "index_categories_on_title", unique: true
+  end
 
   create_table "news_items", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "author_id", null: false
