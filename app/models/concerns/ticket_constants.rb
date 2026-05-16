@@ -5,6 +5,6 @@ module TicketsConstants
 
   MAX_TITLE_LENGTH = 64
   MAX_DESCRIPTION_LENGTH = 500
-  VALID_NEWS_TITLE = /\A[\p{L}\p{N}\s\.,!?:;'"\(\)\-]+\z/u
+  VALID_TICKET_TITLE = /\A[\p{L}\p{N}\s\.,!?:;'"\(\)\-]+\z/u
   VALID_LOCATION = /\A[\p{L}\p{N}\s\.,:\(\)\-]+\z/u
 end
