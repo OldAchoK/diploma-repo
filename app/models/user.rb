@@ -5,6 +5,10 @@ class User < ApplicationRecord
   include UserConstants
 
   has_many :news_items
+  has_many :tickets
+  has_many :fundraisers
+
+  devise :database_authenticatable, :recoverable, :rememberable, :validatable
 
   enum :role, {
     individual: 'individual',
