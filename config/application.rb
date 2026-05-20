@@ -52,7 +52,7 @@ module PeremogaBackend
 
     # ActiveAdmin requires browser session/cookie middleware even in API-only apps.
     config.middleware.use ActionDispatch::Cookies
-    config.middleware.use ActionDispatch::Session::CookieStore
+    config.middleware.use ActionDispatch::Session::CookieStore, key: '_peremoga_session'
     config.middleware.use ActionDispatch::Flash
     config.middleware.use Rack::MethodOverride
   end

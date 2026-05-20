@@ -191,3 +191,5 @@ gem 'rubocop-factory_bot', '~> 2.28', group: :test
 gem 'rexml', '~> 3.4', group: :test
 
 gem "ruby-lsp", "~> 0.26.9"
+
+gem "blueprinter", "~> 1.3"

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module FundraisersConstants
+module FundraiserConstants
   extend ActiveSupport::Concern
 
   MAX_TITLE_LENGTH = 128

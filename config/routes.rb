@@ -6,6 +6,15 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
+  namespace :api, defaults: { format: :json } do
+    namespace :v1 do
+      resources :users
+    end
+  end
+
+  root to: ->(env) {
+    [ 200, { 'Content-Type' => 'application/json' }, [ { status: 'online', engine: 'Peremoga Backend', version: 'v1' }.to_json ] ]
+  }
   # Defines the root path route ("/")
   # root "posts#index"
 end

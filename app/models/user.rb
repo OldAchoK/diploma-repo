@@ -4,7 +4,7 @@ class User < ApplicationRecord
   include Discard::Model
   include UserConstants
 
-  has_many :news_items
+  has_many :news_items, class_name: 'NewsItem', foreign_key: :author_id, dependent: :destroy
   has_many :tickets
   has_many :fundraisers
 
@@ -46,6 +46,17 @@ class User < ApplicationRecord
     },
     allow_blank: true
 
+  validates :email,
+    length: {
+      minimum: UserConstants::MIN_EMAIL_LENGTH,
+      maximum: UserConstants::MAX_EMAIL_LENGTH
+    },
+    format: {
+      with: UserConstants::VALID_EMAIL_FORMAT,
+      message: :invalid_email_format
+    },
+    presence: true
+
   validates :biography,
     length: { maximum: UserConstants::MAX_BIOGRAPHY_LENGTH },
     allow_blank: true
@@ -66,4 +77,15 @@ class User < ApplicationRecord
   validates :first_name, :last_name,
     absence: true,
     if: :organization?
+
+  def self.ransackable_associations(auth_object = nil)
+    [ "news_items" ]
+  end
+
+  def self.ransackable_attributes(auth_object = nil)
+    [
+      "id", "email", "role", "first_name", "last_name",
+      "organization_name", "location", "created_at", "discarded_at"
+    ]
+  end
 end
