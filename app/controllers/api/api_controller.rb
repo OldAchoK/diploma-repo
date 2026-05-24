@@ -49,8 +49,10 @@ module Api
       }, status: :unprocessable_entity
     end
 
-    def render_success(data, status = :ok)
-      render json: data, status:
+    def render_success(data, status = :ok, meta: nil)
+      payload = { data: JSON.parse(data) }
+      payload[:meta] = meta if meta
+      render json: payload, status:
     end
   end
 end

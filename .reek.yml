@@ -60,6 +60,10 @@ detectors:
       - "Api::V1::TicketsController#set_ticket"
       - "Api::V1::NewsItemsController#set_news_item"
       - "Api::V1::FundraisersController#set_fundraiser"
+      - "Api::ApiController#render_success"
+      - "Api::ApiController#render_forbidden"
+      - "Api::ApiController#render_not_found"
+      - "Api::ApiController#render_unprocessable_entity"
 
   IrresponsibleModule:
     enabled: false
