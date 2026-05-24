@@ -1,0 +1,82 @@
+# frozen_string_literal: true
+
+module Api
+  module V1
+    class FundraisersController < ApiController
+      include Paginatable
+
+      before_action :set_fundraiser, only: [ :show, :update, :destroy ]
+
+      # GET /api/v1/fundraisers
+      def index
+        fundraisers = policy_scope(Fundraiser.kept)
+                        .includes(:author)
+                        .then { |search| filter(search) }
+                        .order(created_at: :desc)
+
+        @fundraisers = paginate(fundraisers)
+
+        render_success(
+          FundraiserBlueprint.render(@fundraisers, view: :list),
+          meta: pagination_meta(@fundraisers)
+        )
+      end
+
+      # GET /api/v1/fundraisers/:id
+      def show
+        authorize @fundraiser
+        render_success(FundraiserBlueprint.render(@fundraiser))
+      end
+
+      # POST /api/v1/fundraisers
+      def create
+        @fundraiser = Fundraiser.new(fundraiser_create_params.merge(author: current_user))
+        authorize @fundraiser
+        @fundraiser.save!
+        render_success(FundraiserBlueprint.render(@fundraiser), :created)
+      end
+
+      # PATCH/PUT /api/v1/fundraisers/:id
+      def update
+        authorize @fundraiser
+        @fundraiser.update!(fundraiser_update_params)
+        render_success(FundraiserBlueprint.render(@fundraiser))
+      end
+
+      # DELETE /api/v1/fundraisers/:id
+      def destroy
+        authorize @fundraiser
+        @fundraiser.discard
+        head :no_content
+      end
+
+      private
+
+      def set_fundraiser
+        @fundraiser = Fundraiser.kept.find(params[:id])
+      end
+
+      def fundraiser_create_params
+        params.require(:fundraiser).permit(
+          :title,
+          :image,
+          :currency,
+          :total
+        )
+      end
+
+      def fundraiser_update_params
+        params.require(:fundraiser).permit(
+          :title,
+          :image,
+          :raised
+        )
+      end
+
+      def filter(scope)
+        scope = scope.where(currency: params[:currency]) if params[:currency].present?
+        scope
+      end
+    end
+  end
+end

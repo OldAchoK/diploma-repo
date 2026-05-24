@@ -16,6 +16,7 @@ Rails.application.routes.draw do
       end
       resources :tickets, only: [ :index, :show, :create, :update, :destroy ]
       resources :news_items, only: [ :index, :show, :create, :update, :destroy ]
+      resources :fundraisers, only: [ :index, :show, :create, :update, :destroy ]
     end
   end
 
