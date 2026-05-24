@@ -14,6 +14,8 @@ Rails.application.routes.draw do
           patch :update_role
         end
       end
+      resources :tickets, only: [ :index, :show, :create, :update, :destroy ]
+      resources :news_items, only: [ :index, :show, :create, :update, :destroy ]
     end
   end
 
