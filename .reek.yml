@@ -56,6 +56,10 @@ detectors:
       - "Api::ApiController#current_user_id"
       - "Song#authors_belong_to_album"
       - "Api::V1::PlaylistsController#set_playlist"
+      - "Api::V1::UsersController#set_user"
+      - "Api::V1::TicketsController#set_ticket"
+      - "Api::V1::NewsItemsController#set_news_item"
+      - "Api::V1::FundraisersController#set_fundraiser"
 
   IrresponsibleModule:
     enabled: false

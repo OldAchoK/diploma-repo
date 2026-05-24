@@ -4,12 +4,10 @@ module Api
   module V1
     class UsersController < ApiController
       skip_before_action :authenticate_user!, only: [ :create ]
-
-      before_action :set_user, only: [ :show, :update, :destroy ]
+      before_action :set_user, only: [ :show, :update, :destroy, :update_role ]
 
       def index
         @users = policy_scope(User.kept)
-
         render_success(UserSerializer.render(@users))
       end
 
@@ -20,24 +18,25 @@ module Api
 
       def create
         @user = User.create!(create_user_params)
-
         render_success(UserSerializer.render(@user), :created)
       end
 
       def update
         authorize @user
-
         @user.update!(update_user_params)
-
         render_success(UserSerializer.render(@user))
       end
 
       def destroy
         authorize @user
-
         @user.discard
-
         head :no_content
+      end
+
+      def update_role
+        authorize @user, :update_role?
+        @user.update!(role: params.require(:user).permit(:role)[:role])
+        render_success(UserSerializer.render(@user))
       end
 
       private
@@ -51,7 +50,6 @@ module Api
           :email,
           :password,
           :password_confirmation,
-          :role,
           :first_name,
           :last_name,
           :organization_name,
