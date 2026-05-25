@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_24_195822) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_25_053018) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -95,6 +95,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_24_195822) do
   end
 
   create_table "tickets", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "author_id", null: false
     t.uuid "category_id", null: false
     t.datetime "created_at", null: false
     t.text "description"
@@ -103,6 +104,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_24_195822) do
     t.string "title"
     t.enum "type", null: false, enum_type: "ticket_type"
     t.datetime "updated_at", null: false
+    t.index ["author_id"], name: "index_tickets_on_author_id"
     t.index ["category_id", "type"], name: "index_tickets_on_category_id_and_type"
     t.index ["category_id"], name: "index_tickets_on_category_id"
     t.index ["location"], name: "index_tickets_on_location"
@@ -144,4 +146,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_24_195822) do
   add_foreign_key "fundraisers", "users", column: "author_id", on_delete: :cascade
   add_foreign_key "news_items", "users", column: "author_id", on_delete: :cascade
   add_foreign_key "tickets", "categories", on_delete: :cascade
+  add_foreign_key "tickets", "users", column: "author_id"
 end
