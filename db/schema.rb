@@ -19,7 +19,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_25_053018) do
   # Note that some types may not work with other database engines. Be careful if changing database.
   create_enum "currency_type", ["UAH", "USD"]
   create_enum "news_type", ["news", "event"]
-  create_enum "ticket_type", ["offer", "request"]
+  create_enum "tickets_type", ["offer", "request"]
   create_enum "user_role", ["individual", "organization"]
 
   create_table "active_admin_comments", force: :cascade do |t|
@@ -101,15 +101,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_25_053018) do
     t.text "description"
     t.string "image"
     t.string "location"
+    t.enum "ticket_type", null: false, enum_type: "tickets_type"
     t.string "title"
-    t.enum "type", null: false, enum_type: "ticket_type"
     t.datetime "updated_at", null: false
     t.index ["author_id"], name: "index_tickets_on_author_id"
-    t.index ["category_id", "type"], name: "index_tickets_on_category_id_and_type"
+    t.index ["category_id", "ticket_type"], name: "index_tickets_on_category_id_and_ticket_type"
     t.index ["category_id"], name: "index_tickets_on_category_id"
     t.index ["location"], name: "index_tickets_on_location"
+    t.index ["ticket_type"], name: "index_tickets_on_ticket_type"
     t.index ["title"], name: "index_tickets_on_title"
-    t.index ["type"], name: "index_tickets_on_type"
     t.check_constraint "char_length(description) <= 500", name: "description_length_check"
   end
 

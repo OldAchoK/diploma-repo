@@ -18,6 +18,12 @@ module Api
 
     before_action :authenticate_user!
 
+    protected
+
+    def authenticated?
+      current_user.present?
+    end
+
     private
 
     def render_forbidden

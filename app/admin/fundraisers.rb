@@ -11,14 +11,12 @@ ActiveAdmin.register Fundraiser do
   menu priority: 4, label: "Fundraisers"
 
   scope :all, default: true
-  scope("Active")    { |f| f.kept }
-  scope("Discarded") { |f| f.with_discarded.where.not(discarded_at: nil) }
-  scope("UAH")       { |f| f.kept.where(currency: :uah) }
-  scope("USD")       { |f| f.kept.where(currency: :usd) }
-  scope("Completed") { |f| f.kept.where("raised >= total") }
+  scope("UAH")       { |f| f.uah }
+  scope("USD")       { |f| f.usd }
+  scope("Completed") { |f| f.where("raised >= total") }
 
   filter :title
-  filter :currency, as: :select, collection: Fundraiser.currencies
+  filter :currency, as: :select, collection: Fundraiser::CURRENCIES
   filter :raised
   filter :total
   filter :author, as: :select,
@@ -48,7 +46,6 @@ ActiveAdmin.register Fundraiser do
       row :total
       row("Progress") { |f| "#{((f.raised / f.total) * 100).round(1)}%" }
       row(:image) { |f| image_tag(f.image) if f.image.present? }
-      row :discarded_at
       row :created_at
       row :updated_at
     end
@@ -59,7 +56,7 @@ ActiveAdmin.register Fundraiser do
       f.input :title
       f.input :author, as: :select,
               collection: User.kept.organization.map { |u| [ u.organization_name, u.id ] }
-      f.input :currency, as: :select, collection: Fundraiser.currencies.keys
+      f.input :currency, as: :select, collection: Fundraiser::CURRENCIES
       f.input :total
       f.input :raised
       f.input :image
@@ -76,14 +73,5 @@ ActiveAdmin.register Fundraiser do
   member_action :undiscard, method: :patch do
     resource.undiscard
     redirect_to admin_fundraisers_path, notice: "Fundraiser restored."
-  end
-
-  action_item :discard, only: :show, if: -> { !resource.discarded? } do
-    link_to "Discard", discard_admin_fundraiser_path(resource), method: :patch,
-            data: { confirm: "Soft-delete this fundraiser?" }
-  end
-
-  action_item :undiscard, only: :show, if: -> { resource.discarded? } do
-    link_to "Restore", undiscard_admin_fundraiser_path(resource), method: :patch
   end
 end

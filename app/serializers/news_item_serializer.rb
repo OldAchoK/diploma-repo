@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
-class NewsItemBlueprint < Blueprinter::Base
+class NewsItemSerializer < Blueprinter::Base
   identifier :id
 
   fields :title, :description, :image, :kind, :created_at, :updated_at
 
-  association :author, blueprint: UserBlueprint
+  association :author, blueprint: UserSerializer
 
   view :list do
     fields :title, :kind, :created_at
-    association :author, blueprint: UserBlueprint
+    association :author, blueprint: UserSerializer
   end
 end

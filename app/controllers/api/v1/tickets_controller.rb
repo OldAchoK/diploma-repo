@@ -5,20 +5,20 @@ module Api
     class TicketsController < ApiController
       include Paginatable
 
+      before_action :authenticate_user!, except: [ :index ]
+
       before_action :set_ticket, only: [ :show, :update, :destroy ]
 
       # GET /api/v1/tickets
       # Supports filtering via params: type, category_id, location
       def index
-        tickets = policy_scope(Ticket.kept)
+        tickets = (authenticated? ? policy_scope(Ticket) : Ticket.all)
                     .includes(:category, :author)
                     .then { |search| filter(search) }
                     .order(created_at: :desc)
-
         @tickets = paginate(tickets)
-
         render_success(
-          TicketBlueprint.render(@tickets, view: :list),
+          TicketSerializer.render(@tickets, view: :list),
           meta: pagination_meta(@tickets)
         )
       end
@@ -26,7 +26,7 @@ module Api
       # GET /api/v1/tickets/:id
       def show
         authorize @ticket
-        render_success(TicketBlueprint.render(@ticket))
+        render_success(TicketSerializer.render(@ticket))
       end
 
       # POST /api/v1/tickets
@@ -34,14 +34,14 @@ module Api
         @ticket = Ticket.new(ticket_params.merge(author: current_user))
         authorize @ticket
         @ticket.save!
-        render_success(TicketBlueprint.render(@ticket), :created)
+        render_success(TicketSerializer.render(@ticket), :created)
       end
 
       # PATCH/PUT /api/v1/tickets/:id
       def update
         authorize @ticket
         @ticket.update!(ticket_params)
-        render_success(TicketBlueprint.render(@ticket))
+        render_success(TicketSerializer.render(@ticket))
       end
 
       # DELETE /api/v1/tickets/:id
@@ -54,7 +54,7 @@ module Api
       private
 
       def set_ticket
-        @ticket = Ticket.kept.find(params[:id])
+        @ticket = Ticket.find(params[:id])
       end
 
       def ticket_params
@@ -63,13 +63,13 @@ module Api
           :description,
           :location,
           :image,
-          :type,
+          :ticket_type,
           :category_id
         )
       end
 
       def filter(scope)
-        scope = scope.where(type: params[:type])              if params[:type].present?
+        scope = scope.where(ticket_type: params[:ticket_type])              if params[:ticket_type].present?
         scope = scope.where(category_id: params[:category_id]) if params[:category_id].present?
         scope = scope.where("location ILIKE ?", "%#{params[:location]}%") if params[:location].present?
         scope

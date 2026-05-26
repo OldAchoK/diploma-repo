@@ -10,10 +10,15 @@ class User < ApplicationRecord
 
   devise :database_authenticatable, :recoverable, :rememberable, :validatable
 
-  enum :role, {
-    individual: 'individual',
-    organization: 'organization'
-  }, prefix: true
+  ROLES = %w[individual organization].freeze
+
+  scope :individual,   -> { where(role: "individual") }
+  scope :organization, -> { where(role: "organization") }
+
+  def individual?   = role == "individual"
+  def organization? = role == "organization"
+
+  validates :role, inclusion: { in: ROLES }, presence: true
 
   # Validations
   validates :first_name,
@@ -78,11 +83,11 @@ class User < ApplicationRecord
     absence: true,
     if: :organization?
 
-  def self.ransackable_associations(auth_object = nil)
+  def self.ransackable_associations(_auth_object = nil)
     [ "news_items" ]
   end
 
-  def self.ransackable_attributes(auth_object = nil)
+  def self.ransackable_attributes(_auth_object = nil)
     [
       "id", "email", "role", "first_name", "last_name",
       "organization_name", "location", "created_at", "discarded_at"

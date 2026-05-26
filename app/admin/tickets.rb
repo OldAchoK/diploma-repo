@@ -5,20 +5,18 @@ ActiveAdmin.register Ticket do
                 :description,
                 :location,
                 :image,
-                :type,
+                :ticket_type,
                 :category_id,
                 :author_id
 
   menu priority: 2, label: "Tickets"
 
   scope :all, default: true
-  scope("Active")    { |t| t.kept }
-  scope("Discarded") { |t| t.with_discarded.where.not(discarded_at: nil) }
-  scope("Offers")    { |t| t.kept.where(type: :offer) }
-  scope("Requests")  { |t| t.kept.where(type: :request) }
+  scope("Offers")    { |t| t.offer }
+  scope("Requests")  { |t| t.request }
 
   filter :title
-  filter :type, as: :select, collection: Ticket.types
+  filter :ticket_type, as: :select, collection: Ticket::TICKET_TYPES
   filter :category, as: :select, collection: -> { Category.all.map { |c| [ c.title, c.id ] } }
   filter :location
   filter :author, as: :select,
@@ -29,7 +27,7 @@ ActiveAdmin.register Ticket do
     selectable_column
     id_column
     column :title
-    column :type
+    column :ticket_type
     column :category
     column :location
     column(:author) { |t| t.author.email }
@@ -41,13 +39,12 @@ ActiveAdmin.register Ticket do
     attributes_table do
       row :id
       row :title
-      row :type
+      row :ticket_type
       row :category
       row(:author) { |t| link_to t.author.email, admin_user_path(t.author) }
       row :location
       row :description
       row :image
-      row :discarded_at
       row :created_at
       row :updated_at
     end
@@ -56,7 +53,7 @@ ActiveAdmin.register Ticket do
   form do |f|
     f.inputs "Ticket Details" do
       f.input :title
-      f.input :type, as: :select, collection: Ticket.types.keys
+      f.input :ticket_type, as: :select, collection: Ticket::TICKET_TYPES
       f.input :category, as: :select,
               collection: Category.all.map { |c| [ c.title, c.id ] }
       f.input :author, as: :select,
@@ -67,24 +64,5 @@ ActiveAdmin.register Ticket do
     end
 
     f.actions
-  end
-
-  member_action :discard, method: :patch do
-    resource.discard
-    redirect_to admin_tickets_path, notice: "Ticket soft-deleted."
-  end
-
-  member_action :undiscard, method: :patch do
-    resource.undiscard
-    redirect_to admin_tickets_path, notice: "Ticket restored."
-  end
-
-  action_item :discard, only: :show, if: -> { !resource.discarded? } do
-    link_to "Discard", discard_admin_ticket_path(resource), method: :patch,
-            data: { confirm: "Soft-delete this ticket?" }
-  end
-
-  action_item :undiscard, only: :show, if: -> { resource.discarded? } do
-    link_to "Restore", undiscard_admin_ticket_path(resource), method: :patch
   end
 end

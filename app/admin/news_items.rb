@@ -10,10 +10,8 @@ ActiveAdmin.register NewsItem do
   menu priority: 3, label: "News & Events"
 
   scope :all, default: true
-  scope("Active")    { |n| n.kept }
-  scope("Discarded") { |n| n.with_discarded.where.not(discarded_at: nil) }
-  scope("News")      { |n| n.kept.news_news }
-  scope("Events")    { |n| n.kept.news_event }
+  scope("News")      { |n| n.news_news }
+  scope("Events")    { |n| n.news_event }
 
   filter :title
   filter :kind, as: :select, collection: NewsItem.kinds
@@ -39,7 +37,6 @@ ActiveAdmin.register NewsItem do
       row(:author) { |n| link_to n.author.organization_name, admin_user_path(n.author) }
       row :description
       row(:image) { |n| image_tag(n.image) if n.image.present? }
-      row :discarded_at
       row :created_at
       row :updated_at
     end
@@ -66,14 +63,5 @@ ActiveAdmin.register NewsItem do
   member_action :undiscard, method: :patch do
     resource.undiscard
     redirect_to admin_news_items_path, notice: "News item restored."
-  end
-
-  action_item :discard, only: :show, if: -> { !resource.discarded? } do
-    link_to "Discard", discard_admin_news_item_path(resource), method: :patch,
-            data: { confirm: "Soft-delete this news item?" }
-  end
-
-  action_item :undiscard, only: :show, if: -> { resource.discarded? } do
-    link_to "Restore", undiscard_admin_news_item_path(resource), method: :patch
   end
 end

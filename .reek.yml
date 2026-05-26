@@ -64,6 +64,8 @@ detectors:
       - "Api::ApiController#render_forbidden"
       - "Api::ApiController#render_not_found"
       - "Api::ApiController#render_unprocessable_entity"
+      - "Api::V1::SessionsController#respond_to_on_destroy"
+      - "Api::V1::SessionsController#respond_with"
 
   IrresponsibleModule:
     enabled: false

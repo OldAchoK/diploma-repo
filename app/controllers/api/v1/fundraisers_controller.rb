@@ -5,11 +5,13 @@ module Api
     class FundraisersController < ApiController
       include Paginatable
 
+      before_action :authenticate_user!, except: [ :index, :show ]
+
       before_action :set_fundraiser, only: [ :show, :update, :destroy ]
 
       # GET /api/v1/fundraisers
       def index
-        fundraisers = policy_scope(Fundraiser.kept)
+        fundraisers = (authenticated? ? policy_scope(Fundraiser) : Fundraiser.all)
                         .includes(:author)
                         .then { |search| filter(search) }
                         .order(created_at: :desc)
@@ -17,7 +19,7 @@ module Api
         @fundraisers = paginate(fundraisers)
 
         render_success(
-          FundraiserBlueprint.render(@fundraisers, view: :list),
+          FundraiserSerializer.render(@fundraisers, view: :list),
           meta: pagination_meta(@fundraisers)
         )
       end
@@ -25,7 +27,7 @@ module Api
       # GET /api/v1/fundraisers/:id
       def show
         authorize @fundraiser
-        render_success(FundraiserBlueprint.render(@fundraiser))
+        render_success(FundraiserSerializer.render(@fundraiser))
       end
 
       # POST /api/v1/fundraisers
@@ -33,14 +35,14 @@ module Api
         @fundraiser = Fundraiser.new(fundraiser_create_params.merge(author: current_user))
         authorize @fundraiser
         @fundraiser.save!
-        render_success(FundraiserBlueprint.render(@fundraiser), :created)
+        render_success(FundraiserSerializer.render(@fundraiser), :created)
       end
 
       # PATCH/PUT /api/v1/fundraisers/:id
       def update
         authorize @fundraiser
         @fundraiser.update!(fundraiser_update_params)
-        render_success(FundraiserBlueprint.render(@fundraiser))
+        render_success(FundraiserSerializer.render(@fundraiser))
       end
 
       # DELETE /api/v1/fundraisers/:id
@@ -53,7 +55,7 @@ module Api
       private
 
       def set_fundraiser
-        @fundraiser = Fundraiser.kept.find(params[:id])
+        @fundraiser = Fundraiser.find(params[:id])
       end
 
       def fundraiser_create_params

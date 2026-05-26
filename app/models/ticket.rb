@@ -2,12 +2,18 @@ class Ticket < ApplicationRecord
   include Discard::Model
   include TicketConstants
 
-  has_many :categories
+  belongs_to :author, class_name: "User"
+  belongs_to :category
 
-  enum :ticket_type, {
-    news: 'offer',
-    event: 'request'
-  }, prefix: true
+  TICKET_TYPES = %w[offer request].freeze
+
+  scope :offer,   -> { where(ticket_type: "offer") }
+  scope :request, -> { where(ticket_type: "request") }
+
+  def offer?   = ticket_type == "offer"
+  def request? = ticket_type == "request"
+
+  validates :ticket_type, inclusion: { in: TICKET_TYPES }, presence: true
 
   # Validations
   validates :title,
@@ -33,7 +39,15 @@ class Ticket < ApplicationRecord
     },
     presence: true
 
-   validates :description,
+  validates :description,
     length: { maximum: TicketConstants::MAX_DESCRIPTION_LENGTH },
     presence: true
+
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[author_id category_id created_at description id image location ticket_type title updated_at]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[author category]
+  end
 end

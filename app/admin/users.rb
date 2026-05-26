@@ -6,7 +6,7 @@ ActiveAdmin.register User do
                 :location, :biography
 
   filter :email
-  filter :role, as: :select, collection: -> { User.roles.keys }
+  filter :role, as: :select, collection: -> { User::ROLES }
   filter :first_name
   filter :last_name
   filter :organization_name
@@ -70,7 +70,7 @@ ActiveAdmin.register User do
     end
 
     f.inputs "Profile Information" do
-      f.input :role, as: :select, collection: User.roles.keys, include_blank: false
+      f.input :role, as: :select, collection: User::ROLES, include_blank: false
       f.input :first_name, hint: "Required if role is individual"
       f.input :last_name, hint: "Required if role is individual"
       f.input :organization_name, hint: "Required if role is organization"
