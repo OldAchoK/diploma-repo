@@ -47,7 +47,7 @@ module Api
       # DELETE /api/v1/tickets/:id
       def destroy
         authorize @ticket
-        @ticket.discard
+        @ticket.destroy!
         head :no_content
       end
 

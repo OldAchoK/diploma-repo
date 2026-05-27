@@ -8,7 +8,7 @@ class User < ApplicationRecord
   has_many :tickets
   has_many :fundraisers
 
-  devise :database_authenticatable, :recoverable, :rememberable, :validatable
+  devise :database_authenticatable, :recoverable, :rememberable, :validatable, :jwt_authenticatable, jwt_revocation_strategy: JwtDenylist
 
   ROLES = %w[individual organization].freeze
 

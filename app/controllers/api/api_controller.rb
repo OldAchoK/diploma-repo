@@ -4,19 +4,19 @@ module Api
   class ApiController < ActionController::API
     include Pundit::Authorization
 
-    rescue_from Pundit::NotAuthorizedError do
-      render json: { error: 'Forbidden' }, status: :forbidden
-    end
-
-    rescue_from ActiveRecord::RecordNotFound do
-      render json: { error: 'Not Found' }, status: :not_found
-    end
-
-    rescue_from ActiveRecord::RecordInvalid do
-      render json: { error: 'Unprocessable entity' }, status: :unprocessable_entity
-    end
+    rescue_from Pundit::NotAuthorizedError,   with: :render_forbidden
+    rescue_from ActiveRecord::RecordNotFound,  with: :render_not_found
+    rescue_from ActiveRecord::RecordInvalid,   with: :render_unprocessable_entity
 
     before_action :authenticate_user!
+
+    def authenticate_user!
+      render json: { error: 'Unauthorized' }, status: :unauthorized unless current_user
+    end
+
+    def authenticate_user
+      current_user
+    end
 
     protected
 
@@ -25,6 +25,14 @@ module Api
     end
 
     private
+
+    def current_user
+      @current_user ||= warden.authenticate(scope: :user)
+    end
+
+    def warden
+      request.env['warden']
+    end
 
     def render_forbidden
       render json: {
@@ -36,13 +44,13 @@ module Api
 
     def render_not_found(exception)
       render json: {
-        error: "Resource not found",
+        error: 'Resource not found',
         message: exception.message,
         code: :not_found
       }, status: :not_found
     end
 
-    def render_unprocessable_entity(record)
+    def render_unprocessable_entity(exception)
       record = exception.record
       render json: {
         errors: record.errors.map { |error|

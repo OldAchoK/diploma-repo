@@ -11,7 +11,7 @@ class NewsItemPolicy < ApplicationPolicy
 
   class Scope < ApplicationPolicy::Scope
     def resolve
-      scope.kept
+      scope.all
     end
   end
 

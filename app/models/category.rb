@@ -1,5 +1,4 @@
 class Category < ApplicationRecord
-  include Discard::Model
   include CategoryConstants
 
   # Validations

@@ -1,5 +1,4 @@
 class Ticket < ApplicationRecord
-  include Discard::Model
   include TicketConstants
 
   belongs_to :author, class_name: "User"

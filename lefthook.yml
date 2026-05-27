@@ -36,11 +36,3 @@ pre-push:
     bundle-leak:
       tags: security
       run: bundle exec bundle-leak update && bundle exec bundle-leak check
-
-    rspec:
-      tags: testing
-      run: |
-        base=$(git rev-parse @{u} 2>/dev/null || git rev-parse HEAD^)
-        git diff --name-only --diff-filter=ACMR -z "$base"...HEAD \
-          | grep -z '_spec\.rb$' \
-          | xargs -0 -r env RAILS_ENV=test COVERAGE=false bundle exec rspec

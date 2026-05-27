@@ -67,6 +67,10 @@ detectors:
       - "Api::V1::SessionsController#respond_to_on_destroy"
       - "Api::V1::SessionsController#respond_with"
 
+  MissingSafeMethod:
+    exclude:
+      - 'Api::ApiController#authenticate_user!'
+
   IrresponsibleModule:
     enabled: false
 

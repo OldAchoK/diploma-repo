@@ -48,7 +48,7 @@ module Api
       # DELETE /api/v1/fundraisers/:id
       def destroy
         authorize @fundraiser
-        @fundraiser.discard
+        @fundraiser.destroy!
         head :no_content
       end
 

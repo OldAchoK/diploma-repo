@@ -49,7 +49,7 @@ module Api
       # DELETE /api/v1/news_items/:id
       def destroy
         authorize @news_item
-        @news_item.discard
+        @news_item.destroy!
         head :no_content
       end
 

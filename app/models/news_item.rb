@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 class NewsItem < ApplicationRecord
-  include Discard::Model
   include NewsItemConstants
 
   # Fix the relation to match your migration's author_id reference
@@ -33,11 +32,11 @@ class NewsItem < ApplicationRecord
     length: { maximum: NewsItemConstants::MAX_DESCRIPTION_LENGTH },
     presence: true
 
-  def self.ransackable_attributes(auth_object = nil)
+  def self.ransackable_attributes(_auth_object = nil)
     [ "id", "title", "description", "kind", "created_at" ]
   end
 
-  def self.ransackable_associations(auth_object = nil)
+  def self.ransackable_associations(_auth_object = nil)
     [ "author" ]
   end
 end

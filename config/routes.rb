@@ -8,6 +8,7 @@ Rails.application.routes.draw do
     namespace :v1 do
       devise_for :users,
         path: "",
+        singular: :user,
         path_names: {
           sign_in:  "login",
           sign_out: "logout"
