@@ -179,7 +179,9 @@ group :development, :test do
   gem 'brakeman', '~> 8.0'
 
   # See https://github.com/lostisland/faraday-retry
-  gem 'faraday-retry', '~> 2.0'
+  gem 'faraday-retry', '>= 2.4'
+
+  gem 'faraday', '>= 2.14.2'
 
   # See https://github.com/evilmartians/lefthook
   gem 'lefthook', '~> 1.10'
