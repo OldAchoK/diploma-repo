@@ -9,7 +9,7 @@ gem 'rails', '~> 8.1.2'
 gem 'pg', '~> 1.5'
 
 # See https://github.com/puma/puma
-gem 'puma', '~> 6.6'
+gem 'puma', '~> 8.0'
 
 # See https://github.com/rails/jbuilder
 # gem "jbuilder"
