@@ -147,7 +147,7 @@ group :development, :test do
   gem 'rubocop-performance', '~> 1.26'
 
   # See https://github.com/rubocop/rubocop-rails
-  gem 'rubocop-rails', '~> 2.30'
+  gem 'rubocop-rails', '~> 2.35'
 
   # See https://github.com/rubocop/rubocop-rspec-rails
   gem 'rubocop-rspec_rails', '~> 2.30'
