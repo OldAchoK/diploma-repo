@@ -27,7 +27,7 @@ gem 'tzinfo-data', platforms: %i[ windows jruby ]
 gem 'solid_cache', '~> 1.0'
 
 # See https://github.com/rails/solid_cable
-gem 'solid_cable', '~> 1.0'
+gem 'solid_cable', '~> 4.0'
 
 # See https://github.com/shopify/bootsnap
 gem 'bootsnap', '~> 1.18', require: false
