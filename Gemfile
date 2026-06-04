@@ -36,7 +36,7 @@ gem 'bootsnap', '~> 1.18', require: false
 gem 'kamal', '~> 2.5', require: false
 
 # See https://github.com/basecamp/thruster
-gem 'thruster', '~> 0.1.10', require: false
+gem 'thruster', '~> 0.1.21', require: false
 
 # See https://github.com/janko/image_processing
 gem 'image_processing', '~> 1.13'
