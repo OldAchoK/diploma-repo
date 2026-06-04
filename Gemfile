@@ -30,7 +30,7 @@ gem 'solid_cache', '~> 1.0'
 gem 'solid_cable', '~> 1.0'
 
 # See https://github.com/shopify/bootsnap
-gem 'bootsnap', '~> 1.18', require: false
+gem 'bootsnap', '~> 1.24', require: false
 
 # See https://kamal-deploy.org
 gem 'kamal', '~> 2.5', require: false
