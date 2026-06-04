@@ -123,7 +123,7 @@ end
 
 group :development do
   # See https://github.com/flyerhzm/bullet
-  gem 'bullet', '~> 8.0'
+  gem 'bullet', '~> 8.1'
 end
 
 group :development, :test do
