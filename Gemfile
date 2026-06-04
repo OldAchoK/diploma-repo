@@ -136,7 +136,7 @@ group :development, :test do
   gem 'pry', '~> 0.15'
 
   # Testing framework
-  gem 'rspec-rails', '~> 7.1'
+  gem 'rspec-rails', '~> 8.0'
 
   gem 'timecop', '~> 0.9.4'
 
